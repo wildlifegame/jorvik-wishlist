@@ -36,8 +36,25 @@
    {
     "breed": "paso-fino",
     "price": null
+   },
+   {
+    "breed": "sp-tynan",
+    "price": 669
+   },
+   {
+    "breed": "sp-phoebe",
+    "price": 669
+   },
+   {
+    "breed": "sp-aldrach",
+    "price": 379
+   },
+   {
+    "breed": "sp-faramawr",
+    "price": 379
    }
-  ]
+  ],
+  "note": "Star Stable's update listed the Jorvik Wild Horse with Tynan, Phoebe, Aldrach and Faramawr; fan trackers also list the Jorvik Friesian and Paso Fino."
  },
  {
   "start": "2025-03-26",
