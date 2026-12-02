@@ -117,7 +117,7 @@
   .wish .coat{color:var(--rose);font-weight:700;font-size:15px}
   #mineList .wish .coat,#stableList .wish .coat{white-space:nowrap;overflow:hidden}
   #mineList .wish .coat.clip,#stableList .wish .coat.clip{text-overflow:ellipsis}
-  #mineList .wish .coat.wrap,#stableList .wish .coat.wrap{white-space:normal}
+  #mineList .wish .coat.cwrap,#stableList .wish .coat.cwrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .wish .top>div:first-child{min-width:0;flex:1}
   .wish .facts,.wish .note,.wish .actions{padding:0 4px}
   .prio{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -1038,10 +1038,10 @@
   }
   function fitCoats(root){
     requestAnimationFrame(()=>root.querySelectorAll('.wish .coat').forEach(el=>{
-      el.style.fontSize=''; el.classList.remove('clip','wrap'); el.title='';
+      el.style.fontSize=''; el.classList.remove('clip','cwrap'); el.title='';
       let fs=parseFloat(getComputedStyle(el).fontSize); const min=Math.max(9.5,fs*0.7);
       while(el.scrollWidth>el.clientWidth+1 && fs>min){ fs-=0.5; el.style.fontSize=fs+'px'; }
-      if(el.scrollWidth>el.clientWidth+1){ if(phone()){ el.classList.add('wrap'); } else { el.classList.add('clip'); el.title=el.textContent; } }
+      if(el.scrollWidth>el.clientWidth+1){ if(phone()){ el.classList.add('cwrap'); } else { el.classList.add('clip'); el.title=el.textContent; } }
     }));
   }
   let fitT; addEventListener('resize',()=>{ clearTimeout(fitT); fitT=setTimeout(()=>{ fitCoats($('#mineList')); fitCoats($('#stableList')); },150); });
