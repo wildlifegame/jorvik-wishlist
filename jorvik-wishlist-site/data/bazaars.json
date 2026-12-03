@@ -584,5 +584,29 @@
    }
   ],
   "note": "Announced lineup; prices not out yet."
+ },
+ {
+  "start": "2026-12-23",
+  "end": "2026-12-29",
+  "horses": [
+   {
+    "breed": "black-forest-horse",
+    "price": null
+   },
+   {
+    "breed": "clydesdale",
+    "price": null
+   },
+   {
+    "breed": "ardennes",
+    "price": null
+   },
+   {
+    "breed": "haflinger",
+    "price": null
+   }
+  ],
+  "rumored": true,
+  "note": "Rumored: players guessed these from Star Stable's Holiday Bazaar teaser picture (December 23rd). Not confirmed yet."
  }
 ]
