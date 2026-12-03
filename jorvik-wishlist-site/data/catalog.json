@@ -3039,7 +3039,13 @@
   "status": "available",
   "baseBreed": "Gotland Pony",
   "note": "New for winter 2026: a Northern Lights horse",
-  "link": "https://www.starstable.com/en/article/winter-wonderland"
+  "link": "https://www.starstable.com/en/article/winter-wonderland",
+  "coatStrip": "img/coats/sp-aurora.webp",
+  "coatCount": 1,
+  "coatNames": [
+   "Aurora"
+  ],
+  "credit": "Picture from Star Stable's <a class=\"ext\" href=\"https://www.starstable.com/en/article/winter-wonderland\" target=\"_blank\" rel=\"noopener\">Winter Wonderland update</a>, until a cleaner one is available."
  },
  "sp-borea": {
   "name": "Borea",
@@ -3050,6 +3056,12 @@
   "status": "available",
   "baseBreed": "Brabant",
   "note": "New for winter 2026: a Northern Lights horse",
-  "link": "https://www.starstable.com/en/article/winter-wonderland"
+  "link": "https://www.starstable.com/en/article/winter-wonderland",
+  "coatStrip": "img/coats/sp-borea.webp",
+  "coatCount": 1,
+  "coatNames": [
+   "Borea"
+  ],
+  "credit": "Picture from Star Stable's <a class=\"ext\" href=\"https://www.starstable.com/en/article/winter-wonderland\" target=\"_blank\" rel=\"noopener\">Winter Wonderland update</a>, until a cleaner one is available."
  }
 }

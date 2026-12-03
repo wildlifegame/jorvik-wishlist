@@ -1349,7 +1349,13 @@
   "location": "Winter Village event",
   "note": "New winter 2026 Mahr",
   "src": "https://www.starstable.com/en/article/winter-wonderland",
-  "variants": 1
+  "variants": 1,
+  "coatStrip": "img/pets/pet-mahr-aquilo.webp",
+  "coatCount": 1,
+  "coatNames": [
+   "Aquilo"
+  ],
+  "credit": "Picture from Star Stable's <a class=\"ext\" href=\"https://www.starstable.com/en/article/winter-wonderland\" target=\"_blank\" rel=\"noopener\">Winter Wonderland update</a>, until a cleaner one is available."
  },
  "pet-raven-vesper": {
   "name": "Vesper (Raven)",
@@ -1358,6 +1364,12 @@
   "location": "Winter Village event",
   "note": "New winter 2026 raven",
   "src": "https://www.starstable.com/en/article/winter-wonderland",
-  "variants": 1
+  "variants": 1,
+  "coatStrip": "img/pets/pet-raven-vesper.webp",
+  "coatCount": 1,
+  "coatNames": [
+   "Vesper"
+  ],
+  "credit": "Picture from Star Stable's <a class=\"ext\" href=\"https://www.starstable.com/en/article/winter-wonderland\" target=\"_blank\" rel=\"noopener\">Winter Wonderland update</a>, until a cleaner one is available."
  }
 }
