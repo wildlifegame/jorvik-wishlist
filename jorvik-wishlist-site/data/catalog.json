@@ -3029,5 +3029,27 @@
   ],
   "link": "https://www.starstable.com/horses/breeds/jorvik-warmblood",
   "credit": "Pictures and coat names from the <a class=\"ext\" href=\"https://starstable.wiki.gg/wiki/Jorvik_Warmblood\" target=\"_blank\" rel=\"noopener\">Star Stable Wiki</a>. You also pick one of 10 mane colors."
+ },
+ "sp-aurora": {
+  "name": "Aurora",
+  "type": "Magical",
+  "price": 750,
+  "level": 1,
+  "location": "Winter Village event",
+  "status": "available",
+  "baseBreed": "Gotland Pony",
+  "note": "New for winter 2026: a Northern Lights horse",
+  "link": "https://www.starstable.com/en/article/winter-wonderland"
+ },
+ "sp-borea": {
+  "name": "Borea",
+  "type": "Magical",
+  "price": 850,
+  "level": 1,
+  "location": "Winter Village event",
+  "status": "available",
+  "baseBreed": "Brabant",
+  "note": "New for winter 2026: a Northern Lights horse",
+  "link": "https://www.starstable.com/en/article/winter-wonderland"
  }
 }

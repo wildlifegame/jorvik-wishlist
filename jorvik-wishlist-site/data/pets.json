@@ -1341,5 +1341,23 @@
   "coatStrip": "img/pets/pet-squirrel-firgrove-671.webp",
   "coatCount": 3,
   "credit": "Pet pictures from the fan database SSO DB (ssodb.bplaced.net). Many are by Abbie Starwatcher."
+ },
+ "pet-mahr-aquilo": {
+  "name": "Aquilo (Mahr)",
+  "kind": "moth",
+  "price": 450,
+  "location": "Winter Village event",
+  "note": "New winter 2026 Mahr",
+  "src": "https://www.starstable.com/en/article/winter-wonderland",
+  "variants": 1
+ },
+ "pet-raven-vesper": {
+  "name": "Vesper (Raven)",
+  "kind": "bird",
+  "price": 350,
+  "location": "Winter Village event",
+  "note": "New winter 2026 raven",
+  "src": "https://www.starstable.com/en/article/winter-wonderland",
+  "variants": 1
  }
 }

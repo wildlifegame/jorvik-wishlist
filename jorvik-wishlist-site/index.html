@@ -341,6 +341,22 @@
     .coinpill .pillsub{display:none}
   }
 
+
+  .evbanner{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;max-width:980px;margin:12px auto 0;padding:12px 18px;border-radius:18px;background:linear-gradient(100deg,#e8f1ff,#f4ecff);color:#24295a;box-shadow:0 6px 20px #0003}
+  .evbanner:hover{filter:brightness(1.03)} .evbanner:focus-visible{outline:3px solid #ef87a9;outline-offset:2px}
+  .evb-emoji{font-size:28px;line-height:1}
+  .evb-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;text-align:left} .evb-text b{font-family:Fredoka,Figtree,sans-serif;font-size:18px} .evb-text span{font-size:13.5px;color:#4b5088}
+  .evb-go{font-weight:700;color:#c2577f;white-space:nowrap}
+  .evmh{margin:14px 0 8px;font-size:14px}
+  .evmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .evmgrid figure{position:relative;margin:0;cursor:pointer;text-align:center}
+  .evmgrid figure.have .pic{box-shadow:0 0 0 4px #4cc38a} .evmgrid figure.mine .pic{box-shadow:0 0 0 3px #ffc9dc}
+  .evmgrid .pic,.evmgrid .nopic{height:96px;border-radius:12px;width:100%}
+  .evmgrid .nopic{display:flex;align-items:center;justify-content:center;background:var(--soft)}
+  .evmgrid figcaption{font-size:13px;font-weight:700;margin-top:4px;line-height:1.25} .evmgrid figcaption small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+  .evmgrid .formtog{display:none}
+  .evnew{position:absolute;top:4px;left:4px;z-index:1;background:#ef87a9;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px}
+  @media (max-width:560px){ .evbanner{margin-top:8px;padding:9px 12px;gap:9px;border-radius:14px} .evb-emoji{font-size:22px} .evb-text b{font-size:15px} .evb-text span{font-size:12px} .evb-go{font-size:13px} .evmgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .evmgrid .pic,.evmgrid .nopic{height:78px} }
   /* ---- calmer phone layout ---- */
   .bzshow figure{position:relative}
   .bzheart{position:absolute;top:4px;right:4px;font-size:14px;line-height:1;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 4px #0003;z-index:1}
@@ -569,6 +585,7 @@
     <h1>Jorvik Wishlist</h1>
     <p>Plan which Star Stable horses to save for, and see when the Bazaar brings them.</p>
     <div class="whoami" id="whoami" hidden></div>
+    <button type="button" class="evbanner" id="evBanner" hidden></button>
     <div class="bazaar-banner" id="banner" hidden></div>
   </header>
   <div id="status"></div>
@@ -942,7 +959,35 @@
   }
 
   // ---------- render: banner ----------
+
+  // ---------- event banner (shown while an event is on) ----------
+  function currentEvent(){ return (S.events||[]).map(e=>({e,w:eventWindow(e)})).find(x=>x.w&&x.w.start<=today&&x.w.end>=today); }
+  function renderEvBanner(){
+    const el=$('#evBanner'); const x=currentEvent();
+    if(!x||viewing){ el.hidden=true; return; }
+    const items=eventItems(x.e); const horses=items.filter(i=>!i.pet), pets=items.filter(i=>i.pet);
+    const newOnes=horses.filter(i=>/New for/.test(i.c.note||'')).map(i=>i.c.name);
+    el.innerHTML=`<span class="evb-emoji" aria-hidden="true">${x.e.emoji}</span><span class="evb-text"><b>${esc(x.e.name)} is on now</b><span>until ${fmtDate(x.w.end)}${newOnes.length?` · new: ${esc(newOnes.join(' & '))}`:''} · ${horses.length} horses${pets.length?`, ${pets.length} pets`:''}</span></span><span class="evb-go">See all ›</span>`;
+    el.hidden=false; el.onclick=()=>openEventModal(x);
+  }
+  function openEventModal({e,w}){
+    const items=eventItems(e); const wished=new Set(S.myItems.filter(i=>!i.got).map(i=>i.breed));
+    const tile=it=>{ const c=it.c; const pic=hasCoats(c)?coatHtml(c,it.n,'pic h'):(c.img?`<img class="pic" src="${esc(imgUrl(c.img))}" alt="">`:`<div class="nopic">${petIcon(c)}</div>`);
+      const isNew=/New for/.test(c.note||''); const own=it.pet?0:ownsBreed(it.id).length;
+      return `<figure class="evm ${wished.has(it.id)?'mine':''} ${own?'have':''}" data-gal="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(c.name)}">${isNew?'<span class="evnew">New</span>':''}${wished.has(it.id)?'<span class="bzheart" aria-label="On your wishlist">💖</span>':''}${pic}<figcaption>${esc(c.name)}${it.magic||it.pet?'':`<small>${esc(coatLabel(it.n,c))}</small>`}<small>${c.price?sc(c.price):esc(c.priceText||'')}</small></figcaption></figure>`; };
+    const horses=items.filter(i=>!i.pet).sort((a,b)=>(/New for/.test(b.c.note||'')-/New for/.test(a.c.note||''))||a.c.name.localeCompare(b.c.name));
+    const pets=items.filter(i=>i.pet);
+    openModal(`<div class="sheethead"><h3>${e.emoji} ${esc(e.name)}</h3><button class="x" type="button" id="evmX" aria-label="Close">✕</button></div>
+      <p class="muted" style="margin:0 0 10px">${fmtDate(w.start)} to ${fmtDate(w.end)} · ${esc(e.where)}</p>
+      <p style="margin:0 0 12px">${esc(e.about)}</p>
+      <h4 class="evmh">Horses (${horses.length})</h4><div class="evmgrid">${horses.map(tile).join('')}</div>
+      ${pets.length?`<h4 class="evmh">Pets (${pets.length})</h4><div class="evmgrid">${pets.map(tile).join('')}</div>`:''}
+      <p class="muted" style="margin:12px 0 0;font-size:13px">Tap a horse to see its coats and add it to your wishlist. Returning horses usually arrive in the event's second week.</p>`);
+    $('#evmX').onclick=closeModal;
+    const g=$('#modal'); g.querySelectorAll('.evmgrid [data-gal]').forEach(f=>{ const go=()=>{ closeModal(); showGallery(f.dataset.gal); }; f.onclick=go; f.onkeydown=k=>{ if(k.key==='Enter'||k.key===' '){ k.preventDefault(); go(); } }; });
+  }
   function renderBanner(){
+    renderEvBanner();
     const cur = S.bazaars.find(b=>b.start<=today && (b.end||addDays(b.start,6))>=today);
     const up = S.bazaars.filter(b=>b.start>today).sort((a,b)=>a.start<b.start?-1:1)[0];
     const show = cur||up;

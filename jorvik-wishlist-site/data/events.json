@@ -75,17 +75,15 @@
   "name": "Winter Village",
   "emoji": "❄️",
   "usual": [
-   "12-03",
-   "01-07"
+   "12-02",
+   "01-13"
   ],
   "where": "Winter Village (take any sleigh)",
   "match": [
    "Winter Village event"
   ],
-  "about": "Winter festival. Previous years' winter magical horses come back, plus special winter coats.",
-  "extra": [
-   "sp-snowdancer",
-   "sp-shadowshield"
-  ]
+  "about": "Winter festival in the Winter Village. New this year: Aurora and Borea, two Northern Lights horses. Last year's winter magical horses come back on December 9th.",
+  "start": "2026-12-02",
+  "end": "2027-01-13"
  }
 ]
