@@ -232,7 +232,7 @@
   "price": 850,
   "level": 8,
   "location": "Goldenleaf Stables",
-  "coatCount": 15,
+  "coatCount": 16,
   "coatStrip": "img/coats/belgian-warmblood.webp",
   "link": "https://www.starstable.com/horses/breeds/belgian-warmblood",
   "coatNames": [
@@ -250,7 +250,8 @@
    "Black Tovero",
    "Light Bay",
    "H&M All In (Bay)",
-   "H&M Indiana (Copper Bay)"
+   "H&M Indiana (Copper Bay)",
+   "Chestnut Pinto (Invite a Friend)"
   ],
   "coatWhere": [
    null,
@@ -267,8 +268,28 @@
    null,
    null,
    "H&M collaboration gift",
-   "H&M collaboration gift"
-  ]
+   "H&M collaboration gift",
+   "Invite a Friend reward, until Feb 10, 2027"
+  ],
+  "coatPrice": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   0
+  ],
+  "note": "New winter 2026: the chestnut pinto coat is the Invite a Friend reward until February 10, 2027. You get it when a friend you invited reaches level 12. Star Stable says it will be sold in the game later."
  },
  "black-forest-horse": {
   "name": "Black Forest Horse",

@@ -808,9 +808,9 @@
   const linkHost = u => { try{ const h=new URL(u,location.href).hostname.replace(/^www\./,''); return h==='ssodb.bplaced.net'?'SSO DB':h; }catch(e){ return 'starstable.com'; } };
   const petIcon = c => c?.type==='Pet' ? `<span class="petph"><small>Coming soon</small></span>` : '🐴';
   const coatWhere = (c,n) => (n && Array.isArray(c?.coatWhere) && c.coatWhere[n-1]) || '';
-  const coatPriceOf = (c,n) => (n && Array.isArray(c?.coatPrice) && c.coatPrice[n-1]) || c?.price || null;
+  const coatPriceOf = (c,n) => (n && Array.isArray(c?.coatPrice) && c.coatPrice[n-1]===0) ? 0 : (n && Array.isArray(c?.coatPrice) && c.coatPrice[n-1]) || c?.price || null;
   const whereTxt = (c,n) => coatWhere(c,n) ? esc(coatWhere(c,n)) : isRetired(c) ? '<span class="unk">Not sold anymore</span>' : c.location?esc(c.location):'<span class="unk">not known yet</span>';
-  const priceTxt = (c,n) => c?.free ? 'Free' : c?.priceText ? esc(c.priceText) : coatPriceOf(c,n) ? (isRetired(c)&&!coatWhere(c,n)?'Was ':'')+sc(coatPriceOf(c,n)) : '<span class="unk">not known yet</span>';
+  const priceTxt = (c,n) => c?.free ? 'Free' : coatPriceOf(c,n)===0 ? 'Free reward' : c?.priceText ? esc(c.priceText) : coatPriceOf(c,n) ? (isRetired(c)&&!coatWhere(c,n)?'Was ':'')+sc(coatPriceOf(c,n)) : '<span class="unk">not known yet</span>';
   const whereTag = (c,n) => coatWhere(c,n) ? `<small class="cw">${esc(coatWhere(c,n))}</small>` : '';
   function breedOptions(){
     const all=Object.entries(S.catalog).sort((a,b)=>a[1].name.localeCompare(b[1].name));
