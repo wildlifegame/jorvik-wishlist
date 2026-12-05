@@ -708,12 +708,12 @@
 
   <!-- MY STABLE -->
   <section class="panel" id="p-stable">
-    <div class="topbar"><button class="btn" type="button" id="openOwn">+ Add a horse I own</button></div>
+    <div class="topbar"><button class="btn" type="button" id="openOwn">+ Add a horse or pet I own</button></div>
     <div class="sheet" id="ownSheet"><form class="card" id="ownForm">
-      <div class="sheethead"><h2>Add a horse you own</h2><button class="x" type="button" data-close-sheet aria-label="Close">✕</button></div>
+      <div class="sheethead"><h2>Add a horse or pet you own</h2><button class="x" type="button" data-close-sheet aria-label="Close">✕</button></div>
       <div class="row">
-        <div class="f hpf" style="flex:2">Horse
-          <select id="ownBreed" aria-label="Horse"><option value="">Loading horses…</option></select>
+        <div class="f hpf" style="flex:2">Horse or pet
+          <select id="ownBreed" aria-label="Horse or pet"><option value="">Loading horses…</option></select>
         </div>
         <label class="f" style="flex:2">Name (optional)
           <input id="ownName" placeholder="e.g. Moonbeam" maxlength="40">
@@ -830,7 +830,7 @@
       const groups=HP_GROUPS.map(g=>[g,all.filter(g[2]).length]).filter(x=>x[1]);
       if(!groups.some(([g])=>g[0]===cat)) cat=groups[0]?.[0][0]||'sale';
       const list=q?all.filter(([,c])=>c.name.toLowerCase().includes(q)):all.filter(HP_GROUPS.find(g=>g[0]===cat)[2]);
-      box.innerHTML=`<div class="hptop"><input type="search" class="hpq" placeholder="${sel.id==='addBreed'&&PETMODE?'Search pets…':'Search all horses…'}" value="${esc(q)}" aria-label="Search"><button type="button" class="btn small ${multi?'':'ghost'}" data-hpmulti aria-pressed="${multi}">${multi?'✓ Picking several':'Pick several'}</button></div>
+      box.innerHTML=`<div class="hptop"><input type="search" class="hpq" placeholder="${sel.id==='addBreed'&&PETMODE?'Search pets…':sel.id==='ownBreed'?'Search horses and pets…':'Search all horses…'}" value="${esc(q)}" aria-label="Search"><button type="button" class="btn small ${multi?'':'ghost'}" data-hpmulti aria-pressed="${multi}">${multi?'✓ Picking several':'Pick several'}</button></div>
         ${multi?`<p class="hpmsel">${picks.size?`<b>${picks.size} selected:</b> ${[...picks].map(i=>esc(S.catalog[i]?.name||i)).join(', ')} <button type="button" class="linkbtn" data-hpclear>Clear</button>`:'Tap all the horses you want, then press Add. You can pick coats later with Edit.'}</p>`:''}
         ${q||groups.length<2?'':`<div class="hpcats" role="tablist">${groups.map(([g,n])=>`<button type="button" role="tab" data-hpcat="${g[0]}" aria-selected="${g[0]===cat}">${g[1]} <span class="ct">${n}</span></button>`).join('')}</div>`}
         <div class="hpgrid">${list.map(([i,c])=>`<button type="button" class="hpitem ${multi&&picks.has(i)?'on':''}" data-hpid="${esc(i)}">${tile(c)}<span>${esc(c.name)}${badge(c)}</span></button>`).join('')||'<p class="muted">No horses match.</p>'}</div>`;
@@ -1392,7 +1392,7 @@
     const el=$('#stableList');
     if(!S.uid){ el.innerHTML=`<div class="empty" style="grid-column:1/-1">Sign in to keep track of your stable.</div>`; return; }
     if(!S.meLoaded){ el.innerHTML=`<div class="empty" style="grid-column:1/-1">Loading your stable…</div>`; return; }
-    if(!S.me.owned.length){ $('#stableBar').hidden=true; el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">🏡</div>Your stable is empty. Add the horses you already own above, and they'll be marked in the Horse guide.</div>`; return; }
+    if(!S.me.owned.length){ $('#stableBar').hidden=true; el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">🏡</div>Your stable is empty. Add the horses and pets you already own above, and they'll be marked in the Horse guide.</div>`; return; }
     const bar=$('#stableBar'); bar.hidden=false;
     const kind=o=>{ const c=S.catalog[o.breed]||{}; return c.type==='Pet'?'pet':c.type==='Magical'?'magic':isOldGen(c)?'old':(c.type==='Pony'?'pony':'horse'); };
     const cnt=k=>k==='all'?S.me.owned.length:S.me.owned.filter(o=>kind(o)===k).length;
