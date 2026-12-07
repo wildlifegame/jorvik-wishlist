@@ -1038,18 +1038,19 @@
   "credit": "Pet pictures from the fan database SSO DB (ssodb.bplaced.net). Many are by Abbie Starwatcher."
  },
  "pet-penguin-event-winter-village-4102": {
-  "name": "Chilly Charity Penguin and Feathery Penguin",
+  "name": "Penguins (Chilly Charity, Feathery, Nils)",
   "kind": "bird",
   "location": "Winter Village quest, Winter Village event",
-  "variants": 2,
+  "variants": 3,
   "src": "https://ssodb.bplaced.net/db/en/pets.html",
   "note": "Reward pet, not sold in a shop",
   "coatNames": [
    "Chilly Charity Penguin",
-   "Feathery Penguin"
+   "Feathery Penguin",
+   "Nils"
   ],
   "coatStrip": "img/pets/pet-penguin-event-winter-village-4102.webp",
-  "coatCount": 2,
+  "coatCount": 3,
   "credit": "Pet pictures from the fan database SSO DB (ssodb.bplaced.net). Many are by Abbie Starwatcher."
  },
  "pet-bunny-moorland-121": {
@@ -1371,5 +1372,37 @@
    "Vesper"
   ],
   "credit": "Picture from Star Stable's <a class=\"ext\" href=\"https://www.starstable.com/en/article/winter-wonderland\" target=\"_blank\" rel=\"noopener\">Winter Wonderland update</a>, until a cleaner one is available."
+ },
+ "pet-gnome-event-winter-village-4171": {
+  "name": "Gnomes (Snoble, Gumdrop, Nisse)",
+  "kind": "gnome",
+  "price": 249,
+  "location": "Winter Village Pets, Winter Village event",
+  "variants": 3,
+  "src": "https://ssodb.bplaced.net/db/en/pets.html",
+  "note": "Snoble 249, Gumdrop 299, Nisse 350",
+  "coatNames": [
+   "Snoble",
+   "Gumdrop",
+   "Nisse"
+  ],
+  "coatStrip": "img/pets/pet-gnome-event-winter-village-4171.webp",
+  "coatCount": 3,
+  "credit": "Pet pictures from the fan database SSO DB (ssodb.bplaced.net). Many are by Abbie Starwatcher."
+ },
+ "pet-gnome-event-winter-village-4102": {
+  "name": "Gnemo and Christmassy Garden Gnome",
+  "kind": "gnome",
+  "location": "Winter Village quest, Winter Village event",
+  "variants": 2,
+  "src": "https://ssodb.bplaced.net/db/en/pets.html",
+  "note": "Reward pet, not sold in a shop",
+  "coatNames": [
+   "Gnemo",
+   "Christmassy Garden Gnome"
+  ],
+  "coatStrip": "img/pets/pet-gnome-event-winter-village-4102.webp",
+  "coatCount": 2,
+  "credit": "Pet pictures from the fan database SSO DB (ssodb.bplaced.net). Many are by Abbie Starwatcher."
  }
 }
