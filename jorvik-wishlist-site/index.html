@@ -809,6 +809,7 @@
   const petIcon = c => c?.type==='Pet' ? `<span class="petph"><small>Coming soon</small></span>` : '🐴';
   const coatWhere = (c,n) => (n && Array.isArray(c?.coatWhere) && c.coatWhere[n-1]) || '';
   const coatPriceOf = (c,n) => (n && Array.isArray(c?.coatPrice) && c.coatPrice[n-1]===0) ? 0 : (n && Array.isArray(c?.coatPrice) && c.coatPrice[n-1]) || c?.price || null;
+  const specialCoat = (c,n) => /event|app|gift|reward|special|invite|collab/i.test(coatWhere(c,n));
   const whereTxt = (c,n) => coatWhere(c,n) ? esc(coatWhere(c,n)) : isRetired(c) ? '<span class="unk">Not sold anymore</span>' : c.location?esc(c.location):'<span class="unk">not known yet</span>';
   const priceTxt = (c,n) => c?.free ? 'Free' : coatPriceOf(c,n)===0 ? 'Free reward' : c?.priceText ? esc(c.priceText) : coatPriceOf(c,n) ? (isRetired(c)&&!coatWhere(c,n)?'Was ':'')+sc(coatPriceOf(c,n)) : '<span class="unk">not known yet</span>';
   const whereTag = (c,n) => coatWhere(c,n) ? `<small class="cw">${esc(coatWhere(c,n))}</small>` : '';
@@ -871,7 +872,7 @@
   }
   function showGallery(id){
     const c=S.catalog[id]; if(!hasCoats(c)) return;
-    openModal(`<h3>${esc(c.name)}${c.type==='Pet'?'':' coats'}</h3><p class="note" style="font-style:normal">${c.credit?c.credit+'</p><p hidden>':''}${c.coatSource!=='ssodb'&&c.coatWhere?'Official pictures from starstable.com, plus extra coats from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a> (photos by Abbie Starwatcher).':c.coatSource==='ssodb'?'In-game pictures from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a>, photos by Abbie Starwatcher.':'Official pictures from starstable.com. Coat names from <a class="ext" href="https://pixel-ponies.com" target="_blank" rel="noopener">Pixel-Ponies</a>; a number means we couldn\'t confirm the name.'}</p>
+    openModal(`<h3>${esc(c.name)}${c.type==='Pet'?'':' coats'}</h3><p class="note" style="font-style:normal">${c.credit?c.credit+'</p><p hidden>':''}${c.coatSource!=='ssodb'&&c.coatWhere?'Official pictures from starstable.com. Where each coat is sold, and any extra coats, come from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a> (photos by Abbie Starwatcher).':c.coatSource==='ssodb'?'In-game pictures from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a>, photos by Abbie Starwatcher.':'Official pictures from starstable.com. Coat names from <a class="ext" href="https://pixel-ponies.com" target="_blank" rel="noopener">Pixel-Ponies</a>; a number means we couldn\'t confirm the name.'}</p>
       <div class="gallery">${Array.from({length:coatTotal(c)},(_,j)=>`<div class="g ${ownsCoat(id,j+1)?'have':''}">${coatHtml(c,j+1,'pic h')}${hasForms(c)?'You get both forms – tap ✨ to switch':coatLabel(j+1,c)}${ownsCoat(id,j+1)?'<br><span class="ownt">✓ In your stable</span>':''}${whereTag(c,j+1)}<br><button class="btn small" type="button" data-gw="${j+1}" style="margin-top:4px">+ Wish</button></div>`).join('')}</div>
       <div class="actions" style="margin-top:12px"><a class="ext" href="${esc(breedLink(id))}" target="_blank" rel="noopener">Open on ${esc(linkHost(breedLink(id)))} ↗</a> <button class="btn ghost" type="button" id="gClose">Close</button></div>`);
     $('#modal').classList.add('wide'); $('#gClose').onclick=closeModal;
@@ -1066,10 +1067,10 @@
         <dl class="facts wfacts">
           ${c.baseBreed?`<dt>Base breed</dt><dd class="f-base">${esc(c.baseBreed)}</dd>`:''}
           <dt>Price</dt><dd class="f-price">${priceTxt(c,i.coatNo)}</dd>
-          <dt>Buy at</dt><dd class="f-where${eventFor(c,i.coatNo)?' f-dupe':''}">${whereTxt(c,i.coatNo)}${c.level&&!isRetired(c)&&!coatWhere(c,i.coatNo)?` <span class="lvl">(level ${esc(c.level)})</span>`:''}</dd>
+          <dt>Buy at</dt><dd class="f-where${eventFor(c,i.coatNo)?' f-dupe':''}">${whereTxt(c,i.coatNo)}${c.level&&!isRetired(c)&&!specialCoat(c,i.coatNo)?` <span class="lvl">(level ${esc(c.level)})</span>`:''}</dd>
           ${(()=>{ const ev=eventFor(c,i.coatNo); if(!ev) return ''; const w=eventWindow(ev); return `<dt>Event</dt><dd class="f-event">${ev.emoji} ${esc(ev.name)}${w?` <span class="lvl">(${w.start<=today&&w.end>=today?'on now!':`<span class="lg">${w.confirmed?'':'usually '}</span>`+monthDay(w.start)})</span>`:''}</dd>`; })()}
           ${c.type==='Magical'?`<dt>Mane</dt><dd class="f-mane" title="Magical horses usually can't have their mane style changed"><span class="unk lg">Magical horses usually can't have their mane style changed</span><span class="sh">Mane can't be changed</span></dd>`:i.hair?`<dt>Mane</dt><dd class="f-mane">${esc(i.hair)}</dd>`:''}
-          <dt>Bazaar</dt>${coatWhere(c,i.coatNo)?`<dd class="f-bz" title="Bazaars usually don't include special coats like this one"><span class="unk lg">Bazaars usually don't include special coats like this one</span><span class="sh">Not in Bazaars</span></dd>`:''}<dd class="f-bz"${coatWhere(c,i.coatNo)?' hidden':''}${bazaarHistory(i.breed).length?` title="Past Bazaar prices: ${esc(bazaarHistory(i.breed).slice(0,5).map(x=>x.price.toLocaleString()+' SC ('+fmtDate(x.start)+')').join(', '))}"`:''}>${b.now?`${bazaarText(b)}${dealHtml(i.breed,b.now.price)}`:b.next?`${nextText(b)}${dealHtml(i.breed,b.next.price)}`:b.last?`Last Bazaar ${fmtDate(b.last.start)}${b.last.price?` · ${sc(b.last.price)}`:''}`:'<span class="unk">Not in a Bazaar yet</span>'}</dd>
+          <dt>Bazaar</dt>${specialCoat(c,i.coatNo)?`<dd class="f-bz" title="Bazaars usually don't include special coats like this one"><span class="unk lg">Bazaars usually don't include special coats like this one</span><span class="sh">Not in Bazaars</span></dd>`:''}<dd class="f-bz"${coatWhere(c,i.coatNo)?' hidden':''}${bazaarHistory(i.breed).length?` title="Past Bazaar prices: ${esc(bazaarHistory(i.breed).slice(0,5).map(x=>x.price.toLocaleString()+' SC ('+fmtDate(x.start)+')').join(', '))}"`:''}>${b.now?`${bazaarText(b)}${dealHtml(i.breed,b.now.price)}`:b.next?`${nextText(b)}${dealHtml(i.breed,b.next.price)}`:b.last?`Last Bazaar ${fmtDate(b.last.start)}${b.last.price?` · ${sc(b.last.price)}`:''}`:'<span class="unk">Not in a Bazaar yet</span>'}</dd>
         </dl>
         ${i.note?`<div class="note">“${esc(i.note)}”</div>`:''}
         <div class="actions">
@@ -1333,7 +1334,7 @@
   }
   const ownsBreed = id => S.me.owned.filter(o=>o.breed===id);
   const ownsCoat = (id,n) => n ? S.me.owned.some(o=>o.breed===id && o.coatNo===n) : false;
-  const wishPrice = i => { const b=bazaarInfo(i.breed); const c=S.catalog[i.breed]; return (b.now&&b.now.price&&!coatWhere(c,i.coatNo)&&b.now.price) || coatPriceOf(c,i.coatNo) || null; };
+  const wishPrice = i => { const b=bazaarInfo(i.breed); const c=S.catalog[i.breed]; return (b.now&&b.now.price&&!specialCoat(c,i.coatNo)&&b.now.price) || coatPriceOf(c,i.coatNo) || null; };
   function affordHtml(i){
     if(S.me.sc==null || i.got) return '';
     const p=wishPrice(i); if(!p) return '';

@@ -4,7 +4,7 @@
   "type": "Horse",
   "price": 850,
   "level": 13,
-  "location": "Silverglade Vineyard",
+  "location": "New Hillcrest",
   "coatCount": 8,
   "coatStrip": "img/coats/akhal-teke.webp",
   "link": "https://www.starstable.com/horses/breeds/akhal-teke",
@@ -17,6 +17,16 @@
    "Dapple Grey",
    "Palomino",
    "Black"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   "Smartphone App"
   ]
  },
  "american-paint-horse": {
@@ -100,7 +110,7 @@
    null,
    null,
    null,
-   null,
+   "Camp Western event",
    "Smartphone App"
   ],
   "since": "2024-05-18"
@@ -126,7 +136,19 @@
    "Buckskin Pearl",
    "Smokey Black"
   ],
-  "since": "2025-09-12"
+  "since": "2025-09-12",
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Equestrian Festival event",
+   null,
+   null
+  ]
  },
  "appaloosa": {
   "name": "Appaloosa",
@@ -177,15 +199,15 @@
   ],
   "coatWhere": [
    null,
+   "Moorland Stables",
    null,
    null,
    null,
    null,
    null,
    null,
-   null,
-   null,
-   null,
+   "Equestrian Festival event",
+   "Equestrian Festival event",
    "Special event"
   ]
  },
@@ -213,14 +235,14 @@
   ],
   "coatWhere": [
    null,
+   "Moorland Stables",
    null,
    null,
    null,
    null,
    null,
    null,
-   null,
-   null,
+   "Medieval Camp",
    null,
    "Smartphone App"
   ],
@@ -260,12 +282,12 @@
    null,
    null,
    null,
+   "Smartphone App",
    null,
    null,
    null,
    null,
-   null,
-   null,
+   "Smartphone App",
    null,
    "H&M collaboration gift",
    "H&M collaboration gift",
@@ -384,6 +406,15 @@
    "Dapple Rose Grey",
    "Black Extensive Sabino",
    "Flaxen Chestnut Pangare"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null,
+   null,
+   null
   ]
  },
  "connemara": {
@@ -460,6 +491,15 @@
    "Bay Tobiano",
    "Flaxen Chestnut",
    "Black"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App"
   ]
  },
  "dartmoor": {
@@ -482,7 +522,7 @@
    null
   ],
   "coatWhere": [
-   null,
+   "Moorland Stables",
    null,
    null,
    null,
@@ -532,9 +572,9 @@
    "Bay Pinto"
   ],
   "coatWhere": [
+   "Moorland Stables",
    null,
-   null,
-   null,
+   "Equestrian Festival event",
    null,
    null,
    null,
@@ -565,7 +605,7 @@
   "type": "Horse",
   "price": 850,
   "level": 1,
-  "location": "Marley's Farm",
+  "location": "Silverglade Manor",
   "coatCount": 10,
   "coatStrip": "img/coats/english-thoroughbred.webp",
   "link": "https://www.starstable.com/horses/breeds/english-thoroughbred",
@@ -580,6 +620,18 @@
    "Fleabitten Grey",
    "Perlino",
    "Chestnut"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Equestrian Festival event",
+   "Equestrian Festival event",
+   null,
+   "Smartphone App"
   ]
  },
  "ephyra": {
@@ -617,6 +669,17 @@
    "Bay Pangare",
    "Dapple Grey",
    "Black/Chestnut Mosaic"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null,
+   null
   ]
  },
  "fjord": {
@@ -676,7 +739,15 @@
    "Light Grey",
    "Chestnut Leopard"
   ],
-  "since": "2024-09-19"
+  "since": "2024-09-19",
+  "coatWhere": [
+   "Equestrian Festival event",
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "gotland-pony": {
   "name": "Gotland Pony",
@@ -725,6 +796,15 @@
    "Liver Flaxen Chestnut",
    "Liver Flaxen Chestnut Pangare",
    "Gold Flaxen Chestnut Pangare"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App"
   ]
  },
  "hanoverian": {
@@ -798,11 +878,11 @@
   "coatWhere": [
    null,
    null,
+   "Moorland Stables",
    null,
    null,
    null,
-   null,
-   null,
+   "Smartphone App",
    null,
    null,
    "Winter Village event"
@@ -827,6 +907,17 @@
    "Dapple Grey",
    "Black Sabino",
    "Chestnut"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null,
+   null
   ]
  },
  "jorvik-andalusian": {
@@ -847,6 +938,16 @@
    "Black",
    "Bay",
    "Buckskin"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Jorvik Stables Open House event"
   ]
  },
  "jorvik-friesian": {
@@ -978,6 +1079,16 @@
    "Black Blanket",
    "Black Few Spot Leopard",
    "Chestnut Blanket"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null
   ]
  },
  "lipizzaner": {
@@ -1046,6 +1157,18 @@
    "Fleabitten Grey",
    "Cremello",
    "Liver Chestnut"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   "Jorvik Stables Open House event",
+   "Smartphone App",
+   "Jorvik Stables Open House event"
   ]
  },
  "marwari": {
@@ -1053,7 +1176,7 @@
   "type": "Horse",
   "price": 950,
   "level": 12,
-  "location": "Goldenleaf Stables",
+  "location": "New Hillcrest",
   "coatCount": 8,
   "coatStrip": "img/coats/marwari.webp",
   "link": "https://www.starstable.com/horses/breeds/marwari",
@@ -1171,7 +1294,7 @@
    "Buttermilk Buckskin"
   ],
   "coatWhere": [
-   null,
+   "Moorland Stables",
    null,
    null,
    null,
@@ -1240,6 +1363,16 @@
    "Cremello",
    "Light Bay",
    "Texas Bluebell"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   "Smartphone App"
   ]
  },
  "paso-fino": {
@@ -1263,7 +1396,7 @@
    "Seal Brown Reverse Dapple"
   ],
   "coatWhere": [
-   null,
+   "Moorland Stables",
    null,
    null,
    null,
@@ -1291,6 +1424,15 @@
    "Seal Bay",
    "Flaxen Chestnut",
    "Bay Pangare"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null,
+   null
   ]
  },
  "pintabian": {
@@ -1309,6 +1451,14 @@
    "Steel Grey Tobiano",
    "Dapple Palomino Tovero",
    "Buckskin Tovero"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App"
   ]
  },
  "ryume": {
@@ -1350,7 +1500,7 @@
    "Skewed Grey Sabino"
   ],
   "coatWhere": [
-   null,
+   "Moorland Stables",
    null,
    null,
    null,
@@ -1386,13 +1536,13 @@
    "Buckskin"
   ],
   "coatWhere": [
+   "Moorland Stables",
    null,
    null,
    null,
    null,
    null,
-   null,
-   null,
+   "Smartphone App",
    "Winter Village event",
    "Medieval Camp",
    "Medieval Camp"
@@ -1425,7 +1575,7 @@
   "type": "Horse",
   "price": 950,
   "level": 11,
-  "location": "Starshine Ranch",
+  "location": "Firgrove",
   "coatCount": 10,
   "coatStrip": "img/coats/tennessee-walker.webp",
   "link": "https://www.starstable.com/horses/breeds/tennessee-walker",
@@ -1471,6 +1621,15 @@
    "Black",
    "Seal Bay",
    "Bay Tobiano"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App"
   ]
  },
  "welsh-pony": {
@@ -1478,7 +1637,7 @@
   "type": "Pony",
   "price": 800,
   "level": 7,
-  "location": "South Hoof",
+  "location": "Hermit's Cottage",
   "coatCount": 10,
   "coatStrip": "img/coats/welsh-pony.webp",
   "link": "https://www.starstable.com/horses/breeds/welsh-pony",
@@ -1493,6 +1652,18 @@
    "Buckskin",
    "Bay",
    "Cremello"
+  ],
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App",
+   null,
+   null,
+   null
   ]
  },
  "westphalian": {
@@ -2053,7 +2224,7 @@
   "type": "Horse",
   "price": 850,
   "level": 6,
-  "location": "Valedale",
+  "location": "Marley's Vintage Barn",
   "coatCount": 8,
   "coatStrip": "img/coats/jorvegian-fjord.webp",
   "coatSource": "ssodb",
@@ -2068,7 +2239,20 @@
   "coatCount": 11,
   "coatStrip": "img/coats/jorvegian-quarter-horse.webp",
   "coatSource": "ssodb",
-  "status": "available"
+  "status": "available",
+  "coatWhere": [
+   "Smartphone App",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "galaxy": {
   "name": "Galaxy",
@@ -2611,7 +2795,16 @@
   "coatCount": 7,
   "coatStrip": "img/coats/jorvik-starter-pony.webp",
   "coatSource": "ssodb",
-  "status": "available"
+  "status": "available",
+  "coatWhere": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Smartphone App"
+  ]
  },
  "mustang-2g": {
   "name": "Mustang (2G)",
