@@ -413,7 +413,7 @@
   "type": "Horse",
   "price": 950,
   "level": 7,
-  "location": "South Hoof Farm",
+  "location": "South Hoof Farm, Medieval Camp",
   "coatCount": 10,
   "coatStrip": "img/coats/criollo.webp",
   "link": "https://www.starstable.com/horses/breeds/criollo",
@@ -429,7 +429,19 @@
    "Dark Bay Overo",
    "Buckskin Splashed White"
   ],
-  "since": "2025-01-17"
+  "since": "2025-01-17",
+  "coatWhere": [
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "South Hoof Farm",
+   "Medieval Camp",
+   "Medieval Camp",
+   "South Hoof Farm"
+  ]
  },
  "curly-horse": {
   "name": "Curly Horse",
