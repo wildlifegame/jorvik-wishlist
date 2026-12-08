@@ -878,25 +878,15 @@
   "since": "2025-07-22"
  },
  "jorvik-pony": {
-  "name": "Jorvik Pony",
+  "name": "Jorvik Pony (old generation)",
   "type": "Pony",
   "price": null,
   "level": null,
   "location": "",
-  "coatCount": 7,
-  "coatStrip": "img/coats/jorvik-pony.webp",
   "link": "https://www.starstable.com/horses/breeds/jorvik-pony",
-  "coatNames": [
-   "Light Dapple Grey",
-   "Liver Chestnut",
-   "Chestnut Leopard",
-   "Dapple Grey Tobiano",
-   "Blue Roan",
-   "Buckskin Pinto",
-   "Silver Black"
-  ],
   "status": "retired",
-  "gen": "1G"
+  "gen": "1G",
+  "note": "The older Jorvik Pony models. The original Gen 1 pony was removed from the game on January 14, 2026. The current Gen 3 pony is listed as Jorvik Starter Pony."
  },
  "jorvik-warmblood": {
   "name": "Jorvik Warmblood",
