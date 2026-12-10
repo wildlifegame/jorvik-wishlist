@@ -420,7 +420,7 @@
   .hpchosen .hpt{width:120px;height:96px}
   .hpchosen b{flex:1;font-size:17px}
   @media (max-width:560px){ .hpgrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:38vh} .hpt{height:64px} .hpchosen .hpt{width:96px;height:77px} }
-  small.cw{display:block;font-size:10.5px;font-weight:700;color:#a8700c;line-height:1.2;margin-top:2px}
+  small.cw{display:block;font-size:10.5px;font-weight:700;color:#a8700c;line-height:1.2;margin-top:2px}small.cw.def{color:var(--muted,#7a7f99);font-weight:600}
   .coathint{font-size:13px;color:var(--muted);margin:10px 0 -6px}
   .hptop{display:flex;gap:8px;align-items:center}
   .hptop .hpq{flex:1;min-width:0}
@@ -812,6 +812,7 @@
   const specialCoat = (c,n) => /event|app|gift|reward|special|invite|collab/i.test(coatWhere(c,n));
   const whereTxt = (c,n) => coatWhere(c,n) ? esc(coatWhere(c,n)) : isRetired(c) ? '<span class="unk">Not sold anymore</span>' : c.location?esc(c.location):'<span class="unk">not known yet</span>';
   const priceTxt = (c,n) => c?.free ? 'Free' : coatPriceOf(c,n)===0 ? 'Free reward' : c?.priceText ? esc(c.priceText) : coatPriceOf(c,n) ? (isRetired(c)&&!coatWhere(c,n)?'Was ':'')+sc(coatPriceOf(c,n)) : '<span class="unk">not known yet</span>';
+  const galWhere = (c,n) => coatWhere(c,n) ? whereTag(c,n) : (c.type!=='Pet'&&!hasForms(c)&&!isRetired(c)&&c.location) ? `<small class="cw def">${esc(c.location)}</small>` : '';
   const whereTag = (c,n) => coatWhere(c,n) ? `<small class="cw">${esc(coatWhere(c,n))}</small>` : '';
   function breedOptions(){
     const all=Object.entries(S.catalog).sort((a,b)=>a[1].name.localeCompare(b[1].name));
@@ -873,7 +874,7 @@
   function showGallery(id){
     const c=S.catalog[id]; if(!hasCoats(c)) return;
     openModal(`<h3>${esc(c.name)}${c.type==='Pet'?'':' coats'}</h3><p class="note" style="font-style:normal">${c.credit?c.credit+'</p><p hidden>':''}${c.coatSource!=='ssodb'&&c.coatWhere?'Official pictures from starstable.com. Where each coat is sold, and any extra coats, come from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a> (photos by Abbie Starwatcher).':c.coatSource==='ssodb'?'In-game pictures from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a>, photos by Abbie Starwatcher.':'Official pictures from starstable.com. Coat names from <a class="ext" href="https://pixel-ponies.com" target="_blank" rel="noopener">Pixel-Ponies</a>; a number means we couldn\'t confirm the name.'}</p>
-      <div class="gallery">${Array.from({length:coatTotal(c)},(_,j)=>`<div class="g ${ownsCoat(id,j+1)?'have':''}">${coatHtml(c,j+1,'pic h')}${hasForms(c)?'You get both forms – tap ✨ to switch':coatLabel(j+1,c)}${ownsCoat(id,j+1)?'<br><span class="ownt">✓ In your stable</span>':''}${whereTag(c,j+1)}<br><button class="btn small" type="button" data-gw="${j+1}" style="margin-top:4px">+ Wish</button></div>`).join('')}</div>
+      <div class="gallery">${Array.from({length:coatTotal(c)},(_,j)=>`<div class="g ${ownsCoat(id,j+1)?'have':''}">${coatHtml(c,j+1,'pic h')}${hasForms(c)?'You get both forms – tap ✨ to switch':coatLabel(j+1,c)}${ownsCoat(id,j+1)?'<br><span class="ownt">✓ In your stable</span>':''}${galWhere(c,j+1)}<br><button class="btn small" type="button" data-gw="${j+1}" style="margin-top:4px">+ Wish</button></div>`).join('')}</div>
       <div class="actions" style="margin-top:12px"><a class="ext" href="${esc(breedLink(id))}" target="_blank" rel="noopener">Open on ${esc(linkHost(breedLink(id)))} ↗</a> <button class="btn ghost" type="button" id="gClose">Close</button></div>`);
     $('#modal').classList.add('wide'); $('#gClose').onclick=closeModal;
     $('#modal').querySelector('.gallery').onclick=e=>{ const b=e.target.closest('[data-gw]'); if(!b) return; closeModal(); if(c.type==='Pet'){ showTab('pets'); } $('#addBreed').value=id; addCoatNo=[Number(b.dataset.gw)]; { const nm=Array.isArray(c.coatNames)?c.coatNames[addCoatNo[0]-1]:''; const inp=$('#addCoat'); if(!inp.value.trim()||inp.value===autoCoat){ inp.value=nm||''; autoCoat=inp.value; } } showTab(c.type==='Pet'?'pets':'mine'); $('#addBreed').value=id; refreshAddPicker(); openAdd(); toast(hasForms(c)?'Hit Add to wish for it':coatLabel(addCoatNo[0],c)+' picked – hit Add'); };
