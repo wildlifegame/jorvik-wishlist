@@ -17,16 +17,6 @@
    "Dapple Grey",
    "Palomino",
    "Black"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   "Smartphone App"
   ]
  },
  "american-paint-horse": {
@@ -111,7 +101,7 @@
    null,
    null,
    "Camp Western event",
-   "Smartphone App"
+   null
   ],
   "since": "2024-05-18"
  },
@@ -244,7 +234,7 @@
    null,
    "Medieval Camp",
    null,
-   "Smartphone App"
+   null
   ],
   "since": "2024-01-13"
  },
@@ -282,12 +272,12 @@
    null,
    null,
    null,
-   "Smartphone App",
    null,
    null,
    null,
    null,
-   "Smartphone App",
+   null,
+   null,
    null,
    "H&M collaboration gift",
    "H&M collaboration gift",
@@ -406,15 +396,6 @@
    "Dapple Rose Grey",
    "Black Extensive Sabino",
    "Flaxen Chestnut Pangare"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null,
-   null
   ]
  },
  "connemara": {
@@ -491,15 +472,6 @@
    "Bay Tobiano",
    "Flaxen Chestnut",
    "Black"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
   ]
  },
  "dartmoor": {
@@ -529,7 +501,7 @@
    null,
    null,
    null,
-   "Smartphone App"
+   null
   ]
  },
  "dorcha": {
@@ -582,7 +554,7 @@
    "Equestrian Festival event",
    "Equestrian Festival event",
    null,
-   "Smartphone App",
+   null,
    "Equestrian Festival event"
   ],
   "coatPrice": [
@@ -631,7 +603,7 @@
    "Equestrian Festival event",
    "Equestrian Festival event",
    null,
-   "Smartphone App"
+   null
   ]
  },
  "ephyra": {
@@ -669,17 +641,6 @@
    "Bay Pangare",
    "Dapple Grey",
    "Black/Chestnut Mosaic"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null
   ]
  },
  "fjord": {
@@ -796,15 +757,6 @@
    "Liver Flaxen Chestnut",
    "Liver Flaxen Chestnut Pangare",
    "Gold Flaxen Chestnut Pangare"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
   ]
  },
  "hanoverian": {
@@ -882,7 +834,7 @@
    null,
    null,
    null,
-   "Smartphone App",
+   null,
    null,
    null,
    null
@@ -907,17 +859,6 @@
    "Dapple Grey",
    "Black Sabino",
    "Chestnut"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null
   ]
  },
  "jorvik-andalusian": {
@@ -1079,16 +1020,6 @@
    "Black Blanket",
    "Black Few Spot Leopard",
    "Chestnut Blanket"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null
   ]
  },
  "lipizzaner": {
@@ -1121,7 +1052,7 @@
    null,
    null,
    "Equestrian Festival event",
-   "Smartphone App",
+   null,
    "Medieval Camp"
   ],
   "coatPrice": [
@@ -1165,9 +1096,9 @@
    null,
    null,
    null,
-   "Smartphone App",
+   null,
    "Jorvik Stables Open House event",
-   "Smartphone App",
+   null,
    "Jorvik Stables Open House event"
   ]
  },
@@ -1210,17 +1141,6 @@
    "Black Rabicano",
    "Silver Bay",
    null
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
   ]
  },
  "mule": {
@@ -1363,16 +1283,6 @@
    "Cremello",
    "Light Bay",
    "Texas Bluebell"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   "Smartphone App"
   ]
  },
  "paso-fino": {
@@ -1403,7 +1313,7 @@
    null,
    null,
    null,
-   "Smartphone App",
+   null,
    null
   ]
  },
@@ -1424,15 +1334,6 @@
    "Seal Bay",
    "Flaxen Chestnut",
    "Bay Pangare"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null
   ]
  },
  "pintabian": {
@@ -1451,14 +1352,6 @@
    "Steel Grey Tobiano",
    "Dapple Palomino Tovero",
    "Buckskin Tovero"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
   ]
  },
  "ryume": {
@@ -1508,7 +1401,7 @@
    null,
    null,
    null,
-   "Smartphone App",
+   null,
    null,
    null
   ],
@@ -1542,7 +1435,7 @@
    null,
    null,
    null,
-   "Smartphone App",
+   null,
    null,
    "Medieval Camp",
    "Medieval Camp"
@@ -1590,18 +1483,6 @@
    null,
    null,
    "Bay"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null
   ]
  },
  "trakehner": {
@@ -1621,15 +1502,6 @@
    "Black",
    "Seal Bay",
    "Bay Tobiano"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
   ]
  },
  "welsh-pony": {
@@ -1652,18 +1524,6 @@
    "Buckskin",
    "Bay",
    "Cremello"
-  ],
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App",
-   null,
-   null,
-   null
   ]
  },
  "westphalian": {
@@ -2239,20 +2099,7 @@
   "coatCount": 11,
   "coatStrip": "img/coats/jorvegian-quarter-horse.webp",
   "coatSource": "ssodb",
-  "status": "available",
-  "coatWhere": [
-   "Smartphone App",
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ]
+  "status": "available"
  },
  "galaxy": {
   "name": "Galaxy",
@@ -2795,16 +2642,7 @@
   "coatCount": 7,
   "coatStrip": "img/coats/jorvik-starter-pony.webp",
   "coatSource": "ssodb",
-  "status": "available",
-  "coatWhere": [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   "Smartphone App"
-  ]
+  "status": "available"
  },
  "mustang-2g": {
   "name": "Mustang (2G)",
