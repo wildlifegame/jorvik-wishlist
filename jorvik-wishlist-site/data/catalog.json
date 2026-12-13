@@ -1674,7 +1674,7 @@
  "sp-mani": {
   "name": "Máni",
   "type": "Magical",
-  "price": 950,
+  "price": 810,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -1691,7 +1691,7 @@
  "sp-sol": {
   "name": "Sól",
   "type": "Magical",
-  "price": 950,
+  "price": 810,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -1776,7 +1776,7 @@
  "sp-hjortensia": {
   "name": "Hjortensia",
   "type": "Magical",
-  "price": 769,
+  "price": 679,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -1793,7 +1793,7 @@
  "sp-earik": {
   "name": "Earik",
   "type": "Magical",
-  "price": 769,
+  "price": 679,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -1912,7 +1912,7 @@
  "sp-vetle": {
   "name": "Vetle",
   "type": "Magical",
-  "price": 679,
+  "price": 589,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -1929,7 +1929,7 @@
  "sp-lebkuchen": {
   "name": "Lebkuchen",
   "type": "Magical",
-  "price": 699,
+  "price": 589,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -2014,7 +2014,7 @@
  "sp-katur": {
   "name": "Kátur",
   "type": "Magical",
-  "price": 669,
+  "price": 529,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -2031,7 +2031,7 @@
  "sp-sylvan-unicorn": {
   "name": "Sylvan Unicorn",
   "type": "Magical",
-  "price": 669,
+  "price": 529,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
@@ -2375,7 +2375,7 @@
  "sp-heidrun": {
   "name": "Heidrun",
   "type": "Magical",
-  "price": 469,
+  "price": 429,
   "level": 1,
   "location": "Winter Village event",
   "coatCount": 2,
