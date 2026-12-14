@@ -70,6 +70,7 @@
   .bzshow .mine.have .pic{box-shadow:0 0 0 4px #4cc38a,0 0 0 7px #ffc9dc}
   .ownt{display:inline-block;margin-top:3px;white-space:nowrap;background:#4cc38a;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
   .bzshow .ownt{display:table;margin:4px auto 0}
+  .ownt.wl{background:#e0559a}
   .chip.have{background:#e3f6ec;box-shadow:inset 0 0 0 2px #4cc38a;color:#1d6b45}
   .gallery .g.have .pic{box-shadow:0 0 0 4px #4cc38a}
 
@@ -874,7 +875,7 @@
   function showGallery(id){
     const c=S.catalog[id]; if(!hasCoats(c)) return;
     openModal(`<h3>${esc(c.name)}${c.type==='Pet'?'':' coats'}</h3><p class="note" style="font-style:normal">${c.credit?c.credit+'</p><p hidden>':''}${c.coatSource!=='ssodb'&&c.coatWhere?'Official pictures from starstable.com. Where each coat is sold, and any extra coats, come from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a> (photos by Abbie Starwatcher).':c.coatSource==='ssodb'?'In-game pictures from the <a class="ext" href="https://ssodb.bplaced.net/db/en/horses.html" target="_blank" rel="noopener">Starstable Database</a>, photos by Abbie Starwatcher.':'Official pictures from starstable.com. Coat names from <a class="ext" href="https://pixel-ponies.com" target="_blank" rel="noopener">Pixel-Ponies</a>; a number means we couldn\'t confirm the name.'}</p>
-      <div class="gallery">${Array.from({length:coatTotal(c)},(_,j)=>`<div class="g ${ownsCoat(id,j+1)?'have':''}">${coatHtml(c,j+1,'pic h')}${hasForms(c)?'You get both forms – tap ✨ to switch':coatLabel(j+1,c)}${ownsCoat(id,j+1)?'<br><span class="ownt">✓ In your stable</span>':''}${galWhere(c,j+1)}<br><button class="btn small" type="button" data-gw="${j+1}" style="margin-top:4px">+ Wish</button></div>`).join('')}</div>
+      <div class="gallery">${Array.from({length:coatTotal(c)},(_,j)=>`<div class="g ${ownsCoat(id,j+1)?'have':''}">${coatHtml(c,j+1,'pic h')}${hasForms(c)?'You get both forms – tap ✨ to switch':coatLabel(j+1,c)}${ownsCoat(id,j+1)?'<br><span class="ownt">✓ In your stable</span>':''}${onWish(id,j+1)?'<br><span class="ownt wl">💖 On your wishlist</span>':''}${galWhere(c,j+1)}<br><button class="btn small" type="button" data-gw="${j+1}" style="margin-top:4px">+ Wish</button></div>`).join('')}</div>
       <div class="actions" style="margin-top:12px"><a class="ext" href="${esc(breedLink(id))}" target="_blank" rel="noopener">Open on ${esc(linkHost(breedLink(id)))} ↗</a> <button class="btn ghost" type="button" id="gClose">Close</button></div>`);
     $('#modal').classList.add('wide'); $('#gClose').onclick=closeModal;
     $('#modal').querySelector('.gallery').onclick=e=>{ const b=e.target.closest('[data-gw]'); if(!b) return; closeModal(); if(c.type==='Pet'){ showTab('pets'); } $('#addBreed').value=id; addCoatNo=[Number(b.dataset.gw)]; { const nm=Array.isArray(c.coatNames)?c.coatNames[addCoatNo[0]-1]:''; const inp=$('#addCoat'); if(!inp.value.trim()||inp.value===autoCoat){ inp.value=nm||''; autoCoat=inp.value; } } showTab(c.type==='Pet'?'pets':'mine'); $('#addBreed').value=id; refreshAddPicker(); openAdd(); toast(hasForms(c)?'Hit Add to wish for it':coatLabel(addCoatNo[0],c)+' picked – hit Add'); };
@@ -1197,6 +1198,7 @@
     renderMine(); renderBanner();
   }
   $('#addBreed').onchange=()=>{ addCoatNo=[]; refreshAddPicker(); };
+  const onWish=(b,n)=>S.myItems.some(i=>!i.got&&i.breed===b&&(n?i.coatNo===n:!i.coatNo));
   const addMulti={};
   const addCount=()=>{ const n=multiItems($('#addBreed'),addMulti).length; $('#addBtn').textContent = n>1?`+ Add ${n}`:'+ Add'; };
   $('#addBreed').addEventListener('hpmulti',()=>{ multiCoats($('#addBreed'),$('#addMulti'),addMulti); addCount(); });
@@ -1205,15 +1207,21 @@
     const picks=$('#addBreed')._picks?$('#addBreed')._picks():[];
     if(!$('#addBreed').value && picks.length){ e.preventDefault(); const t0=Date.now(), prio=Number($('#addPrio').value), note=$('#addNote').value.trim();
       const its=multiItems($('#addBreed'),addMulti);
-      const hair=$('#addHair').value.trim(); its.forEach(([b,n],k)=>S.myItems.push({id:uidGen(),breed:b,coat:'',prio,note,got:false,addedAt:new Date().toISOString(),order:-(t0+its.length-k),...(n?{coatNo:n}:{}),...(hair&&S.catalog[b]?.type!=='Magical'?{hair}:{})}));
+      const hair=$('#addHair').value.trim(); const doAll=()=>{ its.forEach(([b,n],k)=>S.myItems.push({id:uidGen(),breed:b,coat:'',prio,note,got:false,addedAt:new Date().toISOString(),order:-(t0+its.length-k),...(n?{coatNo:n}:{}),...(hair&&S.catalog[b]?.type!=='Magical'?{hair}:{})}));
       for(const k of Object.keys(addMulti)) delete addMulti[k];
-      $('#addNote').value=''; $('#addHair').value=''; $('#addBreed')._hpReset(); saveMine(); closeSheet('addSheet'); toast(`Added ${its.length} to your wishlist 💜`); return; }
+      $('#addNote').value=''; $('#addHair').value=''; $('#addBreed')._hpReset(); saveMine(); closeSheet('addSheet'); toast(`Added ${its.length} to your wishlist 💜`); };
+      const wd=its.filter(([b,n])=>onWish(b,n)); if(wd.length) confirmBox(`${wd.map(([b,n])=>esc((S.catalog[b]?.name||b)+(n?' '+coatLabel(n,S.catalog[b]):''))).join(', ')} ${wd.length>1?'are':'is'} already on your wishlist. Add ${wd.length>1?'them':'it'} again?`,doAll); else doAll(); return; }
     if(!$('#addBreed').value){ e.preventDefault(); toast('Pick a horse first'); return; }
     e.preventDefault();
     const breed=$('#addBreed').value; if(!breed) return;
     const cc=S.catalog[breed]; const owned=addCoatNo.filter(n=>ownsCoat(breed,n));
     if((owned.length || (!addCoatNo.length && ownsBreed(breed).length)) && !e.submitter?.dataset.force){
       confirmBox(owned.length?`You already own ${esc(cc?.name||'this horse')} ${owned.map(n=>esc(coatLabel(n,cc))).join(', ')}. Add ${addCoatNo.length>1?'them':'it'} to your wishlist anyway?`:`You already have a ${esc(cc?.name||'horse like this')} in your stable. Add it to your wishlist anyway?`,()=>{ const f=document.createElement('button'); f.dataset.force='1'; f.type='submit'; f.hidden=true; $('#addForm').append(f); f.click(); f.remove(); });
+      return;
+    }
+    const wl=(addCoatNo.length?addCoatNo:[null]).filter(n=>onWish(breed,n));
+    if(wl.length && !e.submitter?.dataset.force){
+      confirmBox(`${esc(cc?.name||'This horse')}${wl[0]?' '+wl.map(n=>esc(coatLabel(n,cc))).join(', '):''} ${wl.length>1?'are':'is'} already on your wishlist. Add ${wl.length>1?'them':'it'} again?`,()=>{ const f=document.createElement('button'); f.dataset.force='1'; f.type='submit'; f.hidden=true; $('#addForm').append(f); f.click(); f.remove(); });
       return;
     }
     const list=addCoatNo.length?addCoatNo:[null]; const t0=Date.now();
