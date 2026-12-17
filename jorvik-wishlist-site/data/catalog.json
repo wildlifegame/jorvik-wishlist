@@ -2706,6 +2706,16 @@
   "priceNote": "Prices varied: 250 SC, 485 SC",
   "gen": "1G"
  },
+ "arabian-2g": {
+  "name": "Arabian (2G)",
+  "type": "Horse",
+  "price": 390,
+  "level": null,
+  "location": "",
+  "status": "retired",
+  "gen": "2G",
+  "note": "The old Arabian model. Removed from the game on August 28, 2024. Its last price was 390 SC. No pictures yet."
+ },
  "spirit": {
   "name": "Spirit",
   "type": "Horse",
@@ -3009,7 +3019,7 @@
   "gen": "1G"
  },
  "akhal-teke-1g": {
-  "name": "Akhal-Teke (1G)",
+  "name": "Akhal-Teke (1.5G)",
   "type": "Horse",
   "price": 280,
   "level": null,
@@ -3018,7 +3028,8 @@
   "coatStrip": "img/coats/akhal-teke-1g.webp",
   "coatSource": "ssodb",
   "status": "retired",
-  "gen": "1G"
+  "gen": "1.5G",
+  "note": "The old model sold before the Gen 3 Akhal-Teke. Removed from the game on April 27, 2022."
  },
  "jorvik-andalusian-1g": {
   "name": "Jorvik Andalusian (1G)",
