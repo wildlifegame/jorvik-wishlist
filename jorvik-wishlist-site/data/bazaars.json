@@ -419,19 +419,19 @@
   "horses": [
    {
     "breed": "chincoteague",
-    "price": null
+    "price": 350
    },
    {
     "breed": "jorvik-mountain-horse",
-    "price": null
+    "price": 630
    },
    {
     "breed": "morgan",
-    "price": null
+    "price": 425
    },
    {
     "breed": "mustang",
-    "price": null
+    "price": 495
    }
   ]
  },
@@ -441,19 +441,19 @@
   "horses": [
    {
     "breed": "ardennes",
-    "price": null
+    "price": 495
    },
    {
     "breed": "marwari",
-    "price": null
+    "price": 475
    },
    {
     "breed": "percheron",
-    "price": null
+    "price": 425
    },
    {
     "breed": "welsh-pony",
-    "price": null
+    "price": 400
    }
   ]
  },
@@ -463,19 +463,19 @@
   "horses": [
    {
     "breed": "american-paint-horse",
-    "price": null
+    "price": 425
    },
    {
     "breed": "american-saddlebred",
-    "price": null
+    "price": 585
    },
    {
     "breed": "jorvegian-quarter-horse",
-    "price": null
+    "price": 475
    },
    {
     "breed": "tennessee-walker",
-    "price": null
+    "price": 520
    }
   ]
  },
@@ -489,15 +489,15 @@
    },
    {
     "breed": "jorvik-connemara",
-    "price": null
+    "price": 486
    },
    {
     "breed": "mule",
-    "price": null
+    "price": 595
    },
    {
     "breed": "shire",
-    "price": null
+    "price": 450
    }
   ]
  },
@@ -551,21 +551,42 @@
   "horses": [
    {
     "breed": "andalusian",
-    "price": null
+    "price": 665
    },
    {
     "breed": "dutch-warmblood",
-    "price": null
+    "price": 475
    },
    {
     "breed": "hanoverian",
-    "price": null
+    "price": 615
    },
    {
     "breed": "mustang",
-    "price": null
+    "price": 450
    }
-  ],
-  "note": "Announced lineup; prices not out yet."
+  ]
+ },
+ {
+  "start": "2026-12-23",
+  "end": "2026-12-29",
+  "horses": [
+   {
+    "breed": "black-forest-horse",
+    "price": 630
+   },
+   {
+    "breed": "clydesdale",
+    "price": 450
+   },
+   {
+    "breed": "ardennes",
+    "price": 450
+   },
+   {
+    "breed": "haflinger",
+    "price": 419
+   }
+  ]
  }
 ]
