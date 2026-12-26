@@ -224,6 +224,7 @@
   .formtog{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(31,37,71,.82);color:#fff;backdrop-filter:blur(4px)}
   .formtog.on{background:var(--rose)}
   .formtog:focus-visible{outline:3px solid #fff}
+  .wkly{display:flex;gap:8px;align-items:center;margin:10px 0 2px;font-size:14px;color:var(--muted);cursor:pointer}.wkly input{width:18px;height:18px}
   .ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
   .ptabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--muted);font-size:15px}
   .ptabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -1177,7 +1178,7 @@
     const to=all.findIndex(x=>x.id===w.dataset.wid); all.splice(to,0,moved); all.forEach((x,k)=>x.order=k);
     dragId=null; saveMine(); toast('Order saved'); });
   $('#backupBtn').onclick=async()=>{
-    const code=await pack({v:1,items:S.myItems,me:{sc:S.me.sc,scAt:S.me.scAt,owned:S.me.owned}});
+    const code=await pack({v:1,items:S.myItems,me:{sc:S.me.sc,scAt:S.me.scAt,owned:S.me.owned,weekly:!!S.me.weekly,wkAt:S.me.wkAt||null}});
     openModal(`<h2>Backup & move devices</h2>
       <p>Your wishlist, stable and Star Coins are saved in this browser only. To keep a copy or move them to another phone or computer, copy this code and paste it there.</p>
       <div class="backup"><textarea id="bkOut" readonly aria-label="Your backup code">${esc(code)}</textarea>
@@ -1194,7 +1195,7 @@
     $('#bkPick').onchange=async e=>{ const f=e.target.files[0]; if(f) $('#bkIn').value=(await f.text()).trim(); };
     $('#bkLoad').onclick=async()=>{ const t=$('#bkIn').value.trim(); if(!t) return;
       try{ const d=await unpack(t); if(!d||!Array.isArray(d.items)) throw 0;
-        confirmBox('Replace the lists in this browser with this backup?',()=>{ S.myItems=d.items; S.me={sc:d.me?.sc??null,scAt:d.me?.scAt||null,owned:Array.isArray(d.me?.owned)?d.me.owned:[]}; saveMine(); saveMe(); renderAll(); toast('Backup restored'); });
+        confirmBox('Replace the lists in this browser with this backup?',()=>{ S.myItems=d.items; S.me={sc:d.me?.sc??null,scAt:d.me?.scAt||null,owned:Array.isArray(d.me?.owned)?d.me.owned:[],weekly:!!d.me?.weekly,wkAt:d.me?.wkAt||null}; saveMine(); saveMe(); renderAll(); toast('Backup restored'); });
       }catch(e){ toast('That code doesn\'t look right. Copy the whole thing and try again.'); } };
   };
   $('#mineSort').onchange=renderMine; $('#mineKind').onchange=renderMine;
@@ -1345,7 +1346,7 @@
 
   // ---------- private: star coins + my stable (data/users/<id>/me, readable only by that person) ----------
   function saveMe(){
-    if(!LS.set(K_ME,{sc:S.me.sc, scAt:S.me.scAt, owned:S.me.owned})) status('Your browser blocked saving (private mode?).', true);
+    if(!LS.set(K_ME,{sc:S.me.sc, scAt:S.me.scAt, owned:S.me.owned, weekly:!!S.me.weekly, wkAt:S.me.wkAt||null})) status('Your browser blocked saving (private mode?).', true);
     try{ renderBanner(); renderBazaars(); }catch(e){}
   }
   const ownsBreed = id => S.me.owned.filter(o=>o.breed===id);
@@ -1390,8 +1391,10 @@
     if(S.me.scAt) lines.push(`<span class="muted">Last updated ${fmtDate(S.me.scAt)}. Time estimates count 100 SC a week.</span>`);
     openModal(`<div class="sheethead"><h3>My Star Coins</h3><button class="x" type="button" id="cX" aria-label="Close">✕</button></div>
       <form id="scForm" class="scform"><input id="scIn" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="How many Star Coins do you have?" value="${S.me.sc??''}" aria-label="Star Coins"><button class="btn" type="submit">Save</button></form>
+      <label class="wkly"><input type="checkbox" id="scWeekly" ${S.me.weekly?'checked':''}> Add 100 SC for me every Friday</label>
       ${lines.length?`<ul class="coinlines">${lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:'<p class="muted">Type in your Star Coins to see which horses you can afford.</p>'}`);
     $('#cX').onclick=closeModal;
+    $('#scWeekly').onchange=e=>{ S.me.weekly=e.target.checked; S.me.wkAt=today; saveMe(); toast(S.me.weekly?'Okay! 100 SC will be added every Friday':'Weekly coins turned off'); };
     if(!phone()) $('#scIn').focus();
     $('#scForm').onsubmit=e=>{ e.preventDefault(); const a=$('#scIn').value.trim(); const n=a===''?null:Math.max(0,Math.floor(Number(a)));
       if(a!==''&&!Number.isFinite(n)) return;
@@ -1778,7 +1781,12 @@
   // ---------- start: load horse data, then this browser's lists ----------
   S.uid='local';
   S.myItems=LS.get(K_WISH,[]); S.loaded.mine=true;
-  { const m=LS.get(K_ME,null); if(m) S.me={sc:m.sc??null, scAt:m.scAt||null, owned:Array.isArray(m.owned)?m.owned:[]}; S.meLoaded=true; }
+  { const m=LS.get(K_ME,null); if(m) S.me={sc:m.sc??null, scAt:m.scAt||null, owned:Array.isArray(m.owned)?m.owned:[], weekly:!!m.weekly, wkAt:m.wkAt||null}; S.meLoaded=true;
+    // weekly +100 SC on Fridays (opt-in)
+    if(S.me.weekly && S.me.sc!=null && S.me.wkAt && S.me.wkAt<today){ let n=0; const d=new Date(S.me.wkAt+'T12:00:00'); const end=new Date(today+'T12:00:00');
+      for(d.setDate(d.getDate()+1); d<=end; d.setDate(d.getDate()+1)) if(d.getDay()===5) n++;
+      S.me.wkAt=today; if(n){ S.me.sc+=100*n; S.me.scAt=today; setTimeout(()=>toast(`Added ${100*n} SC for ${n>1?n+' Fridays':'Friday'} ⭐`),1200); }
+      LS.set(K_ME,{sc:S.me.sc, scAt:S.me.scAt, owned:S.me.owned, weekly:true, wkAt:S.me.wkAt}); } }
   { let fix=false; const fx=x=>{ if(Array.isArray(x.coatNo)){ fix=true; if(x.coatNo.length) x.coatNo=x.coatNo[x.coatNo.length-1]; else delete x.coatNo; } };
     S.myItems.forEach(fx); if(fix) LS.set(K_WISH,S.myItems); fix=false; S.me.owned.forEach(fx); if(fix) LS.set(K_ME,S.me); }
   renderAll();
